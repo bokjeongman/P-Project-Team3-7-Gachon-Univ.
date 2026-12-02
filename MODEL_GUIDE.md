@@ -1,12 +1,13 @@
 # DEM 모델 학습 및 추론 안내
 
-`notebooks/dem_models.ipynb`를 Colab에서 위에서 아래로 실행한다. 기본값 `SMOKE_TEST=True`는 임의 데이터로 연결만 점검하며 성능 평가가 아니다. 실제 실행은 `SMOKE_TEST=False`, `MOUNT_DRIVE=True`로 바꾸고 아래 파일을 Google Drive의 `MyDrive/DEM_Project/data/patches/`에 둔다. 최초 실행 시 라이브러리와 ImageNet 가중치를 내려받으며 Drive 인증이 필요할 수 있다.
+`notebooks/dem_models_data_ready.ipynb`는 Drive의 실제 전처리 파일과 연결한 노트북이다. 기본 설정은 `SMOKE_TEST=False`, `MOUNT_DRIVE=True`이며 실행 시 실제 학습이 시작된다. 기존 출력은 가짜 데이터 실행 기록이므로 실제 성능이 아니다. 최초 실행 시 라이브러리와 ImageNet 가중치를 내려받으며 Drive 인증이 필요할 수 있다. 기존 `notebooks/dem_models.ipynb`는 이전 로컬 버전이다.
 
-## 임시 데이터 계약
+## 실제 전처리 데이터 계약
 
-- `train.npz`, `validation.npz`: `dem`은 float32 `(N,1,64,64)`, `label`은 uint8 `(N,64,64)`, `meta`는 패치 위치. 클래스 0~4, 무시 255. 현재 학습 코드는 위치 정보의 존재만 확인하며 읽거나 도엽 평가에 사용하지 않는다.
-- `dem`은 패치별 유효 픽셀 평균 고도를 제거한 후 `(상대고도 - mean) / std`를 적용한 값. `mean`과 `std`는 학습 세트의 유효 상대고도 통계만 사용한다. 255 위치의 입력은 정규화 후 0으로 채운다.
-- `normalization.json`: `{"schema":"dem-relative-v1","mean":0.0,"std":25.0}`. 수치는 예시이며 담당자에게 실제 학습 통계를 받아야 한다.
+- `training.npz`, `validation.npz`: `dem`은 float32 `(N,1,64,64)`, `label`은 uint8 `(N,64,64)`, `meta`는 block, row, col. 클래스 0~4, 무시 255. 학습과 검증의 블록 중복을 확인하되 위치를 활용한 도엽 평가는 별도로 필요하다.
+- `dem`은 패치별 유효 픽셀 평균 고도를 제거한 후 학습 세트의 유효 상대고도 표준편차로 나눈 값. 255 위치의 입력은 정규화 후 0이다. 추론 시에도 상대고도에서 별도 전체 평균을 빼지 않는다.
+- `norm_stats.json`: `patch_mean_subtracted`, `std`, `ignore_input_value`, `patch`, `stride` 등을 포함한다. 현재 std는 103.73382439752217이다. 학습 가중치에는 추론용으로 mean=0, std를 저장한다.
+- `test.npz`는 최종 평가를 위해 그대로 두고 학습·검증 과정에서 읽지 않는다.
 - 담당자 데이터가 이 계약과 다르면 학습과 추론 모두를 함께 수정해야 한다. 검증 세트를 이용해 통계를 다시 계산하지 않는다.
 
 ## 실행 결과

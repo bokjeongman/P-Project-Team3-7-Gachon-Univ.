@@ -27,9 +27,15 @@ def seed_all(seed):
 def read_stats(path):
     with open(path, encoding='utf-8') as f:
         stats = json.load(f)
-    if stats.get('schema') != 'dem-relative-v1':
-        raise ValueError('정규화 통계의 schema는 dem-relative-v1이어야 합니다.')
-    mean, std = float(stats['mean']), float(stats['std'])
+    if stats.get('patch_mean_subtracted') is True:
+        if stats.get('patch') != PATCH or stats.get('stride') != STRIDE or stats.get('ignore_input_value') != 0.0:
+            raise ValueError('전처리 패치 크기, 간격 또는 무시 픽셀 값이 맞지 않습니다.')
+        # The preprocessing code subtracts the patch mean, then divides by std only.
+        mean, std = 0.0, float(stats['std'])
+    elif stats.get('schema') == 'dem-relative-v1':
+        mean, std = float(stats['mean']), float(stats['std'])
+    else:
+        raise ValueError('지원하지 않는 정규화 통계 형식입니다.')
     if not np.isfinite([mean, std]).all() or std <= 0:
         raise ValueError('정규화 mean과 std는 유한해야 하며 std는 양수여야 합니다.')
     return {'schema': 'dem-relative-v1', 'mean': mean, 'std': std}
