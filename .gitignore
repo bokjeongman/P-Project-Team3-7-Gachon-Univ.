@@ -1,0 +1,8 @@
+DEM_img/
+data/
+checkpoints/
+smoke_checkpoints/
+results/
+__pycache__/
+.ipynb_checkpoints/
+*.pt
