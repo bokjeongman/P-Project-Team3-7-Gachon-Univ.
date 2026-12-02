@@ -1,16 +1,8 @@
-# DEM 데이터
+DEM_img/
 data/
-
-# 분석 결과
-outputs/
-
-# Jupyter Notebook 임시 파일
-.ipynb_checkpoints/
-
-# Python 캐시
+checkpoints/
+smoke_checkpoints/
+results/
 __pycache__/
-*.pyc
-
-# 가상환경
-.venv/
-venv/
+.ipynb_checkpoints/
+*.pt
