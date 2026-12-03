@@ -1,5 +1,7 @@
 # GeoAI DEM 이상 탐지 모델 성능 평가 결과
 
+> 이 문서는 validation 데이터 기반의 **모델 중간 점검**이다. 웹을 포함한 최종 시스템 평가나 독립 test 데이터 평가 결과가 아니다.
+
 ## 1. 평가 개요
 
 MSA Baseline과 딥러닝 모델 3종(U-Net, DeepLabV3+, SegFormer)의 성능을 동일한 평가 영역에서 비교하였다.
@@ -135,7 +137,7 @@ Validation 도엽 38장 중 30장이 실제 성능 평가에 포함되었다. �
 
 단순한 학습 Epoch 증가보다는 데이터 불균형 개선 및 지역별 일반화 성능 향상이 필요할 것으로 판단된다.
 
-학습 기록의 F1-score는 패치 단위 결과이며, 최종 평가코드의 도엽 복원 기반 F1-score와는 평가 방식이 다르다.
+학습 기록의 F1-score는 패치 단위 결과이며, 중간 점검 평가코드의 도엽 복원 기반 F1-score와는 평가 방식이 다르다.
 
 ## 8. 기존 프로젝트 목표 달성 여부
 
@@ -185,6 +187,6 @@ SegFormer는 MSA 대비 Binary F1-score가 53.47%p 향상되었으며, Recall 90
 
 ### 평가 결과 참고 파일
 
-- `training_history.csv`
-- `validation_model_metrics.csv`
-- `validation_sheet_metrics.csv`
+- [training_history.csv](evaluation_output/training_history.csv)
+- [validation_model_metrics.csv](evaluation_output/validation_model_metrics.csv)
+- [validation_sheet_metrics.csv](evaluation_output/validation_sheet_metrics.csv)

@@ -203,6 +203,26 @@ def normalize_patch(values, valid, stats):
     return result
 
 
+def dem_valid_mask(values, source_valid):
+    """Apply the project sea/NoData convention to the supplied raster extent."""
+    from scipy import ndimage
+    finite = np.asarray(source_valid, dtype=bool) & np.isfinite(values)
+    sea_seed = finite & (values <= 0)
+    low = finite & (values <= 2)
+    sea = ndimage.binary_propagation(sea_seed, structure=np.ones((3, 3)), mask=low)
+    invalid = ~finite | sea
+    land = ~invalid
+    labels, count = ndimage.label(land, structure=np.ones((3, 3)))
+    if count:
+        sizes = np.bincount(labels.ravel())
+        edge = np.unique(np.concatenate((labels[0], labels[-1], labels[:, 0], labels[:, -1])))
+        enclosed_small = sizes < 16
+        enclosed_small[0] = False
+        enclosed_small[edge] = False
+        invalid |= enclosed_small[labels]
+    return ~invalid
+
+
 def infer_raster(input_path, checkpoint_path, output_path, allow_smoke=False):
     import rasterio
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -222,7 +242,7 @@ def infer_raster(input_path, checkpoint_path, output_path, allow_smoke=False):
         elevation = src.read(1, masked=True).astype(np.float32)
         h, w = elevation.shape
         values = np.asarray(elevation.filled(np.nan), dtype=np.float32)
-        valid = (~np.ma.getmaskarray(elevation)) & np.isfinite(values) & (values > 0)
+        valid = dem_valid_mask(values, ~np.ma.getmaskarray(elevation))
         prob_sum = np.zeros((5, h, w), dtype=np.float32)
         coverage = np.zeros((h, w), dtype=np.uint16)
         with torch.no_grad():
