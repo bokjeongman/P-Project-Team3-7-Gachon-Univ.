@@ -55,13 +55,16 @@ def render(run, source, model_name, original_name=None):
         valid = dem_valid_mask(z, ~np.ma.getmaskarray(elev))
         if not valid.any():
             raise ValueError('분석할 수 있는 유효 고도 픽셀이 없습니다.')
-        fill = np.where(valid, z, np.nanmedian(z[valid]))
+        # Display the original DEM independently of the analysis mask, so sea
+        # and low-lying terrain remain visible even when excluded from inference.
+        display_valid = (~np.ma.getmaskarray(elev)) & np.isfinite(z)
+        fill = np.where(display_valid, z, np.nanmedian(z[display_valid]))
         gy, gx = np.gradient(fill, abs(ds.res[1]), abs(ds.res[0]))
         slope = np.arctan(np.hypot(gx, gy))
         aspect = np.arctan2(-gx, gy)
         shade = np.sin(np.deg2rad(45))*np.cos(slope) + np.cos(np.deg2rad(45))*np.sin(slope)*np.cos(np.deg2rad(315)-aspect)
         grey = np.clip((shade + 1) * 127.5, 0, 255).astype(np.uint8)
-        rgba = np.stack([grey, grey, grey, np.where(valid, 255, 0).astype(np.uint8)], axis=-1)
+        rgba = np.stack([grey, grey, grey, np.where(display_valid, 255, 0).astype(np.uint8)], axis=-1)
         # Pixel-space image overlays are resampled in Leaflet within geographic bounds;
         # EPSG:5179 is not affine in latitude/longitude, so reproject before display.
         from rasterio.warp import calculate_default_transform, reproject, Resampling
