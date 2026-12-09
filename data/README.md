@@ -23,7 +23,7 @@ data/patches/{split}.npz     ← DL 입력
 | 평가 | `errors/`, `error_plan.csv` | 패치 예측을 블록에 되돌려 합치기, 도엽별 평가, 정상 급경사 오탐률 |
 
 - `patches/`는 `errors/`에서 만든 것. `errors/`가 있으면 `patches/`는 다시 만들 수 있고 반대는 안 됨
-- 용량이 커서(`errors` 약 79MB, `patches` 약 206MB) GitHub에 올리지 않고 드라이브로 공유
+- 용량이 커서(`errors` 약 79MB, `patches` 약 206MB) GitHub에 올리지 않음
 
 ## errors/{block_id}.npz (블록 66개)
 
@@ -88,5 +88,5 @@ block, row, col = meta[0]['block'], meta[0]['row'], meta[0]['col']
 |---|---|
 | `splits/split.csv`, `splits/owner_map.tif` | 데이터 분할, 픽셀별 주인 도엽 (고정본) |
 | `error_plan.csv` | 노트북 실행 시 저장소 최상위(`OUT_DIR`)에 생김. 기록용 사본: `evaluation_output/tables/error_plan.csv` |
-| `error_logs.pkl` | 도엽마다 넣은 오류 종류·위치·크기 기록 (Git 제외, 팀 Drive) |
+| `error_logs.pkl` | 도엽마다 넣은 오류 종류·위치·크기 기록 (Git 제외) |
 | `evaluation_output/figures/step6_compare_a.png`, `step6_compare_b.png` | 오류 4종 비교 그림 (원본 / 오류 / 정답) |

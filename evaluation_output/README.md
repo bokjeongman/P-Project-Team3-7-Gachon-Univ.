@@ -47,12 +47,12 @@ evaluation_output/
 - 노트북 2개는 `notebooks/`에서 실행하면 저장소 구조(`DEM_img/`, `splits/`, `data/`)를 그대로 써서 경로를 바꿀 필요가 없습니다. 다른 위치면 환경변수 `DEM_ROOT`(저장소 최상위) / `DEM_RAW`(원본 폴더) / `DEM_OUT`(결과 폴더)로 지정합니다. 다시 돌려도 같은 결과가 나옵니다.
 - `export_sheets.py`: `python notebooks/export_sheets.py <폴더> <시작> <끝>`
   - `<폴더>` 안에 `dem_info.csv`, `splits/`, `data/errors/`가 있어야 합니다. 저장소 최상위를 주고, `dem_info.csv`는 `evaluation_output/tables/`에서 최상위로 복사해 둡니다.
-  - 도엽 목록의 `<시작>`\~`<끝>` 번째만 처리합니다(나눠서 실행). 결과는 홈 폴더의 `web_eval/{split}/`, 도엽별 집계는 `cache/part_*.csv`에 저장되고, 이를 합친 것이 `sheets.csv`입니다.
+  - 도엽 목록의 `<시작>`\~`<끝>` 번째만 처리합니다(나눠서 실행). 결과는 홈 폴더의 `web_eval/{split}/`, 도엽별 집계는 `cache/part_*.csv`에 저장됩니다.
 - 필요 패키지: rasterio, scipy, pandas, matplotlib
 
 ## 데이터 위치
 
-원본과 결과 데이터는 용량 때문에 Git에 올리지 않고 팀 Drive로 공유합니다.
+원본과 결과 데이터는 용량 때문에 Git에 올리지 않습니다.
 
 | 넣는 곳 | 내용 |
 |---|---|
@@ -61,7 +61,7 @@ evaluation_output/
 | [`data/patches/`](../data/patches/README.md) | 학습 패치 + `norm_stats.json` |
 | [`data/web_eval/`](../data/web_eval/README.md) | 웹 테스트용 도엽 파일 |
 
-파일 형식은 [`data/README.md`](../data/README.md)를 보세요. 오류별 기록 `error_logs.pkl`도 Drive에만 있습니다.
+파일 형식은 [`data/README.md`](../data/README.md)를 보세요. 오류별 기록 `error_logs.pkl`(노트북 실행 시 생성)도 Git에 올리지 않습니다.
 
 ## 주의
 
