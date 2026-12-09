@@ -87,6 +87,6 @@ block, row, col = meta[0]['block'], meta[0]['row'], meta[0]['col']
 | 파일 | 내용 |
 |---|---|
 | `splits/split.csv`, `splits/owner_map.tif` | 데이터 분할, 픽셀별 주인 도엽 (고정본) |
-| `error_plan.csv` | 노트북 실행 시 저장소 최상위에 생김. 기록용 사본: `evaluation_output/tables/error_plan.csv` |
+| `error_plan.csv` | 노트북 실행 시 `OUT_DIR`에 생김. 기록용 사본: `evaluation_output/tables/error_plan.csv` |
 | `error_logs.pkl` | 도엽마다 넣은 오류 종류·위치·크기 기록 (Git 제외, 팀 Drive) |
 | `evaluation_output/figures/step6_compare_a.png`, `step6_compare_b.png` | 오류 4종 비교 그림 (원본 / 오류 / 정답) |

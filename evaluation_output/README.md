@@ -44,7 +44,7 @@ evaluation_output/
 | 4 | `notebooks/export_sheets.py` | 블록을 도엽 단위 원본·오류·정답 `.img`로 다시 자름 (웹 정답 비교용) | `data/web_eval/` |
 
 - `inspect_dem.py`: `python notebooks/inspect_dem.py DEM_img` → 실행한 위치에 `dem_info.csv`
-- 노트북 2개는 저장소 구조 그대로면 경로를 바꿀 필요가 없습니다 (다른 위치면 환경변수 `DEM_ROOT` / `DEM_RAW` / `DEM_OUT`). 다시 돌려도 같은 결과가 나옵니다.
+- 노트북 2개는 첫 코드 셀의 `RAW_DIR`(원본 `.img` 폴더)과 `OUT_DIR`(결과 저장 폴더)을 자기 경로로 바꾸거나, 환경변수 `DEM_RAW` / `DEM_OUT`으로 지정합니다. 저장소 구조 그대로 쓰려면 `RAW_DIR` = `<저장소>/DEM_img`, `OUT_DIR` = `<저장소>`로 두면 됩니다 (`split.csv`·`owner_map.tif`는 `OUT_DIR/splits/`에서 읽음). 다시 돌려도 같은 결과가 나옵니다.
 - `export_sheets.py`: `python notebooks/export_sheets.py <폴더> <시작> <끝>`
   - `<폴더>` 안에 `dem_info.csv`, `splits/`, `data/errors/`가 있어야 합니다. 저장소 최상위를 주고, `dem_info.csv`는 `evaluation_output/tables/`에서 최상위로 복사해 둡니다.
   - 도엽 목록의 `<시작>`~`<끝>` 번째만 처리합니다(나눠서 실행). 결과는 홈 폴더의 `web_eval/{split}/`, 도엽별 집계는 `cache/part_*.csv`에 저장되고, 이를 합친 것이 `sheets.csv`입니다.
@@ -65,6 +65,6 @@ evaluation_output/
 
 ## 주의
 
-- `error_plan.csv`는 기록용 사본입니다. `preprocess_errors.ipynb`를 실행하면 저장소 최상위에 다시 생깁니다.
+- `error_plan.csv`는 기록용 사본입니다. `preprocess_errors.ipynb`를 실행하면 `OUT_DIR`에 다시 생깁니다.
 - 중간 점검 결과는 validation, seed 42 기준이며 test 결과가 아닙니다.
 - 한계(원본 자체의 스파이크, 90m 해상도 등)는 [`WORKLOG.md`](WORKLOG.md) 5절에 정리했습니다.
