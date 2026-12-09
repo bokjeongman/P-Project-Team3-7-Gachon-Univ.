@@ -26,7 +26,7 @@ code/
   nl_inject.py              원본 → 합성 오류 블록 (.npz)
   nl_patches.py             합성 오류 블록 → 64×64 패치 + norm_stats.json
   eval_nl.py                validation 평가 (evaluation.ipynb와 같은 계산)
-  nl_to_team_format.py      작업 폴더 결과 → 팀 형식 data/nl (한국 데이터와 같은 형식)
+  nl_to_team_format.py      2·3단계 결과 → 팀 형식 data/nl (한국 데이터와 같은 형식)
   nl_patches_enhanced.py    고도화 패치 5세트 (128 패치, 경사도·음영기복도 채널)
 split/
   _ahn_stats.csv    타일별 NoData 비율·높이차·경사
@@ -47,31 +47,19 @@ enhanced/
 데이터(원본 tif, 오류 블록, 패치, 고도화 패치, 웹 테스트 파일)와 가중치(`.pt`)는 용량 때문에 Git에 올리지 않고 Drive(`nl/`)로 공유합니다.
 넣는 위치와 형식은 [`data/nl/README.md`](../data/nl/README.md)를 보세요. 가중치는 `checkpoints_nl/`에 둡니다.
 
-## 작업 폴더 구조와 실행 순서
+## 실행 순서
 
-`code/`의 스크립트는 저장소가 아니라 **작업 폴더** 기준 경로로 되어 있습니다. 스크립트를 작업 폴더에 두고 그 안에서 실행합니다.
-`eval_nl.py`만 예외로, `--root <저장소>`를 주면 저장소의 `data/nl`을 읽습니다.
+| 순서 | 실행 | 결과 | 저장소·Drive 위치 |
+|---|---|---|---|
+| 1 | `python download_ahn.py` | 원본 1km 타일 400장 | `data/nl/raw/` |
+| 2 | `python nl_inject.py` | 합성 오류 블록 16개 (분할표 `split/_ahn_split.csv` 사용) | `data/nl/errors/` |
+| 3 | `python nl_patches.py` | 64×64 패치 + `norm_stats.json` | `data/nl/patches/` |
+| 4 | `python nl_to_team_format.py` | 2·3단계 결과를 한국 데이터와 같은 형식으로 변환 | `data/nl/` |
+| 5 | `python nl_patches_enhanced.py 64`, `python nl_patches_enhanced.py 128` | 고도화 5세트 | `data/nl/enhanced/` |
+| 평가 | `python eval_nl.py --root <저장소> --ckpt <가중치 폴더> --out <결과 폴더>` | validation 지표 | `metrics/` |
 
-```
-작업 폴더/
-├─ 0_분할_split/                        타일별 통계·분할표·그림 (= split/)
-├─ 1_원본_AHN6_tif/                     원본 1km 타일 400장
-├─ 2_합성오류_errors/                   5km 블록 16개 .npz
-├─ 3_학습패치_patches/                  64×64 패치 + norm_stats.json
-├─ 3_학습패치_고도화_patches_enhanced/  고도화 5세트
-├─ 4_웹테스트_web_eval/                 웹 테스트용 블록별 err/orig/label .tif
-├─ 5_평가결과_validation/               validation 평가 결과 (= metrics/)
-└─ 6_팀공유_data_nl/                    팀 형식으로 바꾼 data/nl
-```
-
-| 순서 | 실행 | 결과 |
-|---|---|---|
-| 1 | `python download_ahn.py` | 원본 타일 400장 (`ahn_dtm5m/`에 받아짐 → `1_원본_AHN6_tif/`로 옮김) |
-| 2 | `python nl_inject.py` | `2_합성오류_errors/` (분할표 `0_분할_split/_ahn_split.csv` 사용) |
-| 3 | `python nl_patches.py` | `3_학습패치_patches/` |
-| 4 | `python nl_to_team_format.py` | `6_팀공유_data_nl/data/nl/` |
-| 5 | `python nl_patches_enhanced.py 64`, `python nl_patches_enhanced.py 128` | `3_학습패치_고도화_patches_enhanced/` |
-| 평가 | `python eval_nl.py --root <저장소> --ckpt <가중치 폴더> --out <결과 폴더>` | validation 지표 (`metrics/`) |
+- 1~5단계 스크립트는 개인 작업 환경에서 만든 것이라, 스크립트 안의 입력·출력 폴더 경로를 자기 환경에 맞게 바꿔서 실행합니다.
+- `eval_nl.py`는 `--root`로 저장소의 `data/nl`을 바로 읽습니다.
 
 필요 패키지: numpy, scipy, rasterio (`nl_patches_enhanced.py`는 numpy만). `eval_nl.py`는 저장소의 `dem_pipeline.py`를 씁니다.
 

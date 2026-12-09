@@ -1,9 +1,9 @@
 # 네덜란드 고도화 데이터 (128 패치 + 경사도·음영기복도 채널)
 
 - 작성: 송태규 (2026-12-08)
-- 만든 스크립트: [`code/nl_patches_enhanced.py`](../code/nl_patches_enhanced.py) (작업 폴더에서 실행, 9절)
+- 만든 스크립트: [`code/nl_patches_enhanced.py`](../code/nl_patches_enhanced.py) (실행 방법은 9절)
 - 원천 데이터: AHN6 DTM 5m, Veluwe (CC BY 4.0, 보고서·발표에 출처 표기 필요)
-- 입력: `2_합성오류_errors/*.npz`의 `dem_err` (오류를 넣은 고도). **원본 `dem`은 쓰지 않음** (정답 누수 방지)
+- 입력: 합성 오류 블록(`data/nl/errors/*.npz`)의 `dem_err` (오류를 넣은 고도). **원본 `dem`은 쓰지 않음** (정답 누수 방지)
 
 ## 넣는 위치
 
@@ -134,7 +134,7 @@ data/nl/
 ## 9. 다시 만들기
 
 ```
-cd <작업 폴더>                       # 2_합성오류_errors/가 있는 폴더 (../README.md 참고)
+# 스크립트 안의 경로(ERR_DIR: 합성 오류 블록 폴더, OUT_DIR: 출력 폴더)를 자기 환경에 맞게 바꾼 뒤 실행
 python nl_patches_enhanced.py 64     # 64 세트 3개
 python nl_patches_enhanced.py 128    # 128 세트 2개
 # 출력 폴더를 바꾸려면: python nl_patches_enhanced.py 64 <폴더>
