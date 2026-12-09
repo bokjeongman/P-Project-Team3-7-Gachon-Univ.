@@ -13,7 +13,7 @@
 | 원본 | `.img` 233장, 90m, 1밴드 float32 |
 | 무시 영역 | NoData와 고도 0 이하(바다·갯벌·간척지) |
 | 분할 | 약 50km 지역 블록 66개, 픽셀마다 주인 도엽 1개 → training 160 / validation 38 / test 35장 (세트끼리 픽셀 공유 없음) |
-| 합성 오류 | 4종: 단차, 돌출·함몰, 보간 오류, 형상 왜곡 (근거: 공공측량 성과심사 오류사례집 5장, 57~66쪽) |
+| 합성 오류 | 4종: 단차, 돌출·함몰, 보간 오류, 형상 왜곡 (근거: 공공측량 성과심사 오류사례집 5장, 57\~66쪽) |
 | 패치 | 64×64, stride 32 — training 7,463 / validation 1,527 / test 1,499 |
 | 정규화 std | 103.73m |
 
@@ -47,7 +47,7 @@ evaluation_output/
 - 노트북 2개는 `notebooks/`에서 실행하면 저장소 구조(`DEM_img/`, `splits/`, `data/`)를 그대로 써서 경로를 바꿀 필요가 없습니다. 다른 위치면 환경변수 `DEM_ROOT`(저장소 최상위) / `DEM_RAW`(원본 폴더) / `DEM_OUT`(결과 폴더)로 지정합니다. 다시 돌려도 같은 결과가 나옵니다.
 - `export_sheets.py`: `python notebooks/export_sheets.py <폴더> <시작> <끝>`
   - `<폴더>` 안에 `dem_info.csv`, `splits/`, `data/errors/`가 있어야 합니다. 저장소 최상위를 주고, `dem_info.csv`는 `evaluation_output/tables/`에서 최상위로 복사해 둡니다.
-  - 도엽 목록의 `<시작>`~`<끝>` 번째만 처리합니다(나눠서 실행). 결과는 홈 폴더의 `web_eval/{split}/`, 도엽별 집계는 `cache/part_*.csv`에 저장되고, 이를 합친 것이 `sheets.csv`입니다.
+  - 도엽 목록의 `<시작>`\~`<끝>` 번째만 처리합니다(나눠서 실행). 결과는 홈 폴더의 `web_eval/{split}/`, 도엽별 집계는 `cache/part_*.csv`에 저장되고, 이를 합친 것이 `sheets.csv`입니다.
 - 필요 패키지: rasterio, scipy, pandas, matplotlib
 
 ## 데이터 위치

@@ -58,7 +58,7 @@ enhanced/
 | 5 | `python nl_patches_enhanced.py 64`, `python nl_patches_enhanced.py 128` | 고도화 5세트 | `data/nl/enhanced/` |
 | 평가 | `python eval_nl.py --root <저장소> --ckpt <가중치 폴더> --out <결과 폴더>` | validation 지표 | `metrics/` |
 
-- 1~5단계 스크립트는 개인 작업 환경에서 만든 것이라, 스크립트 안의 입력·출력 폴더 경로를 자기 환경에 맞게 바꿔서 실행합니다.
+- 1\~5단계 스크립트는 개인 작업 환경에서 만든 것이라, 스크립트 안의 입력·출력 폴더 경로를 자기 환경에 맞게 바꿔서 실행합니다.
 - `eval_nl.py`는 `--root`로 저장소의 `data/nl`을 바로 읽습니다.
 
 필요 패키지: numpy, scipy, rasterio (`nl_patches_enhanced.py`는 numpy만). `eval_nl.py`는 저장소의 `dem_pipeline.py`를 씁니다.
