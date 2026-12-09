@@ -1,0 +1,18 @@
+{
+  "MSA": {
+    "f1_threshold": 0.1854826807975769,
+    "recall90_threshold": 0.011899949982762337
+  },
+  "unet": {
+    "f1_threshold": 0.48612332344055176,
+    "recall90_threshold": 0.07166492938995361
+  },
+  "deeplabv3plus": {
+    "f1_threshold": 0.481986939907074,
+    "recall90_threshold": 0.10367757081985474
+  },
+  "segformer": {
+    "f1_threshold": 0.4748135209083557,
+    "recall90_threshold": 0.15739428997039795
+  }
+}

@@ -1,5 +1,8 @@
-DEM_img/
-data/
+DEM_img/*
+!DEM_img/README.md
+data/**
+!data/**/
+!data/**/README.md
 checkpoints/
 smoke_checkpoints/
 results/
