@@ -1,7 +1,7 @@
 """네덜란드 데이터를 팀 저장소(한국 데이터)와 같은 형식으로 바꿔 팀 공유용 폴더를 만든다.
 
 nl_inject.py → nl_patches.py 다음에 실행한다 (이 폴더 안에서: python nl_to_team_format.py).
-원본 작업 폴더(0_~4_)는 건드리지 않고 6_팀공유_data_nl/ 아래에 새로 만든다.
+원본 결과(분할표, 원본 타일, 합성 오류 블록, 패치)는 건드리지 않고 팀 공유용 폴더(data/nl 형식)를 새로 만든다.
 
 한국 형식과 맞춘 것 (preprocess_split / preprocess_errors / baseline / evaluation 기준)
   split.csv        sheet_id,block_id,split  — sheet_id 오름차순, 사용 도엽(282장)만

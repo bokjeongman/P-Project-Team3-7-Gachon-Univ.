@@ -1,5 +1,5 @@
 # 네덜란드 고도화 데이터: 128 패치 + 경사도·음영기복도 채널
-# 입력: 2_합성오류_errors/*.npz 의 dem_err (오류 넣은 고도). 원본 dem은 쓰지 않음 (정답 누수 방지)
+# 입력: 합성 오류 블록(*.npz)의 dem_err (오류 넣은 고도). 원본 dem은 쓰지 않음 (정답 누수 방지)
 # 블록 방향: 행이 커질수록 남쪽, 열이 커질수록 동쪽 (nl_inject.py에서 북쪽이 위로 오게 이어 붙임)
 import numpy as np
 
@@ -171,7 +171,7 @@ def check(patch, blocks, n=50):
 
 
 if __name__ == '__main__':
-    # python nl_patches_enhanced.py <64|128> [출력 폴더]   (출력 폴더를 안 주면 3_학습패치_고도화_patches_enhanced)
+    # python nl_patches_enhanced.py <64|128> [출력 폴더]   (출력 폴더를 안 주면 OUT_DIR)
     P = int(sys.argv[1])
     if len(sys.argv) > 2:
         OUT_DIR = Path(sys.argv[2])

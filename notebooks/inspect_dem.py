@@ -1,5 +1,5 @@
 """1단계: DEM 원본 .img 구조 확인
-사용법:  python inspect_dem.py "C:\\Users\\admin\\OneDrive\\바탕 화면\\P_workspace\\DEM_img\\DEM_img"
+사용법:  python inspect_dem.py <원본 .img 폴더>   (예: python notebooks/inspect_dem.py DEM_img)
 결과:    같은 위치에 dem_info.csv 저장 + 요약 출력
 필요:    pip install rasterio pandas numpy
 """

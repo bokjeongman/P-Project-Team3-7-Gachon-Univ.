@@ -358,13 +358,13 @@ Hirt(2018) MSA(multi-scale analysis)를 논문대로 구현한다(이채민 담�
 **노트북을 실행하면 생기는 것** (용량 때문에 Git에 올리지 않고 팀 Drive로 공유)
 
 - `data/errors/{block_id}.npz` 66개 (79 MB)
-- `data/patches/{training,validation,test}.npz` + `norm_stats.json` (약 207 MB)
+- `data/patches/{training,validation,test}.npz` + `norm_stats.json` (약 206 MB)
 - `error_logs.pkl` (오류별 종류·위치·픽셀 수 기록)
 
 **실행**
 
 1. `pip install rasterio scipy pandas matplotlib`
-2. 노트북 첫 코드 셀에서 `RAW_DIR`(.img 폴더)과 `OUT_DIR`(결과 저장 폴더)을 자기 경로로 바꾸기. `split.csv`·`owner_map.tif`는 `OUT_DIR/splits/`에서 읽음
+2. `notebooks/`에서 실행하면 저장소 구조(`DEM_img/`, `splits/`, `data/`)를 그대로 씀. 다른 위치면 환경변수 `DEM_ROOT`(저장소 최상위) / `DEM_RAW`(원본 폴더) / `DEM_OUT`(결과 폴더)로 지정. `split.csv`·`owner_map.tif`는 `OUT_DIR/splits/`에서 읽음
 3. 처음부터 끝까지 실행
 
 ---
